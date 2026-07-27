@@ -309,7 +309,7 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      'They took the time to understand our business before proposing anything. The result was a system that actually fits how we work — and saves us a day of admin every week.',
+      "Honestly, I was sceptical — we'd been burned by an automation project before. But they sat with our team, understood how we actually work, and built around it. It's given us back the best part of a day every week, and people genuinely use it.",
     name: 'Sarah Delport',
     role: 'Operations Director',
     company: 'Meridian Group',
@@ -317,7 +317,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'Genuinely the most professional team we have worked with. Clear communication, no jargon, and the platform they built has become central to how we run.',
+      'What stood out was how little jargon there was. Everything was explained in plain terms, they kept us in the loop, and they delivered when they said they would. It just became the way we run the business.',
     name: 'James Okafor',
     role: 'Managing Director',
     company: 'Northwind Retail',
@@ -325,7 +325,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'We expected a website. We got a partner who reshaped our operations. Enquiry response went from hours to seconds and it shows in our numbers.',
+      'We came in asking for a new website and left with something far more useful. Enquiries that used to sit for hours now get answered in seconds — and you can see it in the numbers at the end of the month.',
     name: 'Priya Naidoo',
     role: 'Head of Growth',
     company: 'Atlas Logistics',
@@ -333,7 +333,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'The attention to detail is exceptional. Everything is fast, considered and easy to use. Our team adopted it without any training friction.',
+      "Everything just feels considered — it's quick, tidy and easy to use. My team picked it up in a day with no real training, which never happens. I've already recommended them to two other founders.",
     name: 'Michael Chen',
     role: 'Founder',
     company: 'Vantage Studio',

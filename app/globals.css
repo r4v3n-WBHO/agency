@@ -4,15 +4,16 @@
 
 /* ------------------------------------------------------------ Design tokens */
 :root {
-  --bg: #fafafa;
+  /* Space-separated RGB channels so Tailwind's /opacity modifiers work. */
+  --bg: 250 250 250;
   --surface: #ffffff;
   --surface-2: #f4f5f4;
-  --fg: #111111;
+  --fg: 17 17 17;
   --muted: #545b58;
   --subtle: #8a908d;
   --line: rgba(17, 17, 17, 0.08);
 
-  --accent: #059669;
+  --accent: 5 150 105;
   --accent-strong: #047857;
   --accent-soft: rgba(5, 150, 105, 0.12);
   --accent-contrast: #ffffff;
@@ -22,15 +23,15 @@
 }
 
 .dark {
-  --bg: #0a0b0a;
+  --bg: 10 11 10;
   --surface: #121413;
   --surface-2: #181b19;
-  --fg: #f4f7f5;
+  --fg: 244 247 245;
   --muted: #a2aaa5;
   --subtle: #717a75;
   --line: rgba(255, 255, 255, 0.09);
 
-  --accent: #10b981;
+  --accent: 16 185 129;
   --accent-strong: #34d399;
   --accent-soft: rgba(16, 185, 129, 0.16);
   --accent-contrast: #04211a;
@@ -49,8 +50,8 @@
   }
 
   body {
-    background-color: var(--bg);
-    color: var(--fg);
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
     font-feature-settings: 'cv11', 'ss01';
     font-variation-settings: 'opsz' 32;
     text-rendering: optimizeLegibility;
@@ -60,11 +61,11 @@
 
   ::selection {
     background: var(--accent-soft);
-    color: var(--fg);
+    color: rgb(var(--fg));
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -80,7 +81,7 @@
   ::-webkit-scrollbar-thumb {
     background: var(--line);
     border-radius: 999px;
-    border: 3px solid var(--bg);
+    border: 3px solid rgb(var(--bg));
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--subtle);
@@ -105,9 +106,9 @@
   .gradient-text {
     background-image: linear-gradient(
       100deg,
-      var(--fg) 0%,
-      var(--fg) 40%,
-      var(--accent) 100%
+      rgb(var(--fg)) 0%,
+      rgb(var(--fg)) 40%,
+      rgb(var(--accent)) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;

@@ -30,11 +30,7 @@ export function FinalCTA() {
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button
-                href="/#contact"
-                size="lg"
-                className="bg-bg text-fg hover:bg-bg/90"
-              >
+              <Button href="/#contact" size="lg" variant="inverse">
                 <CalendarClock className="h-4 w-4" />
                 Book a discovery call
               </Button>

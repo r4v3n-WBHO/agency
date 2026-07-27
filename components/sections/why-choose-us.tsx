@@ -6,52 +6,70 @@ import { Counter } from '@/components/ui/counter'
 import { whyChooseUs } from '@/lib/content'
 import { Layers } from 'lucide-react'
 
+const layers = [
+  { icon: 'globe', label: 'Experience layer', sub: 'Web, mobile & interfaces' },
+  { icon: 'code', label: 'Application logic', sub: 'APIs & services' },
+  { icon: 'sparkles', label: 'Automation & AI', sub: 'Agents & workflows' },
+  { icon: 'boxes', label: 'Data foundation', sub: 'Clean, connected data' },
+] as const
+
+const visualStats = [
+  { value: 99, suffix: '.9%', label: 'Uptime target' },
+  { value: 100, suffix: '%', label: 'Custom-built' },
+  { value: 20, suffix: '+', label: 'Integrations' },
+]
+
 function WhyVisual() {
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-4xl border border-line bg-surface p-8 shadow-soft">
+    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-4xl border border-line bg-surface p-6 shadow-soft sm:p-8">
       <div className="accent-glow absolute -right-10 -top-10 h-72 w-72 blur-2xl" />
-      <div className="relative flex h-full flex-col justify-between">
-        <div className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-soft text-accent">
-            <Layers className="h-4 w-4" strokeWidth={1.8} />
+      <div className="relative flex h-full flex-col gap-5">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
+              <Layers className="h-5 w-5" strokeWidth={1.8} />
+            </span>
+            <div>
+              <p className="text-sm font-semibold">Systems that scale</p>
+              <p className="text-xs text-subtle">Architected in layers</p>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[11px] font-medium text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            Live
           </span>
-          <span className="text-sm font-medium">Systems that scale</span>
         </div>
 
         {/* Layered architecture graphic */}
-        <div className="relative mx-auto flex w-full max-w-xs flex-1 items-center justify-center">
-          <div className="relative w-full">
-            {[
-              { w: 'w-full', label: 'Experience layer', delay: 'animation-delay-0' },
-              { w: 'w-[86%]', label: 'Application logic', delay: '' },
-              { w: 'w-[72%]', label: 'Automation & AI', delay: '' },
-              { w: 'w-[58%]', label: 'Data foundation', delay: '' },
-            ].map((row, i) => (
-              <div
-                key={row.label}
-                className={`animate-float-slow ${row.w} mx-auto mb-3 flex items-center justify-between rounded-2xl border border-line bg-surface-2 px-4 py-3 shadow-soft`}
-                style={{ animationDelay: `${i * 0.6}s` }}
-              >
-                <span className="text-xs font-medium">{row.label}</span>
-                <span className="h-2 w-2 rounded-full bg-accent" />
+        <div className="flex flex-1 animate-float-slow flex-col justify-center gap-2.5">
+          {layers.map((l) => (
+            <div
+              key={l.label}
+              className="flex items-center gap-3 rounded-2xl border border-line bg-surface-2 p-3"
+            >
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-accent">
+                <Icon name={l.icon} className="h-[18px] w-[18px]" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium">{l.label}</p>
+                <p className="truncate text-[11px] text-subtle">{l.sub}</p>
               </div>
-            ))}
-          </div>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
+            </div>
+          ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-line bg-surface-2 p-4">
-            <p className="font-display text-2xl font-semibold">
-              <Counter value={99} suffix=".9%" />
-            </p>
-            <p className="text-xs text-muted">Uptime target</p>
-          </div>
-          <div className="rounded-2xl border border-line bg-surface-2 p-4">
-            <p className="font-display text-2xl font-semibold">
-              <Counter value={100} suffix="%" />
-            </p>
-            <p className="text-xs text-muted">Custom-built</p>
-          </div>
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-2.5">
+          {visualStats.map((s) => (
+            <div key={s.label} className="rounded-2xl border border-line bg-surface-2 p-3">
+              <p className="font-display text-xl font-semibold sm:text-2xl">
+                <Counter value={s.value} suffix={s.suffix} />
+              </p>
+              <p className="mt-0.5 text-[11px] leading-tight text-muted">{s.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>

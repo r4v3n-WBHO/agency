@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'inverse'
 type Size = 'sm' | 'md' | 'lg'
 
 const base =
@@ -13,6 +13,9 @@ const variants: Record<Variant, string> = {
   secondary:
     'border border-line bg-surface text-fg hover:-translate-y-0.5 hover:border-fg/20 hover:shadow-soft active:translate-y-0',
   ghost: 'text-fg hover:bg-surface-2',
+  // Light button for dark surfaces (e.g. the final CTA panel). Uses tokens that
+  // always contrast with `bg-fg`, so it works in both light and dark themes.
+  inverse: 'bg-bg text-fg shadow-soft hover:-translate-y-0.5 hover:shadow-soft-lg active:translate-y-0',
 }
 
 const sizes: Record<Size, string> = {

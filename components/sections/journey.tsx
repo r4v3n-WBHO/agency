@@ -61,7 +61,7 @@ export function Journey() {
                     whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-60px' }}
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    className={`col-start-2 md:col-start-auto md:py-6 ${
+                    className={`col-start-2 md:py-6 ${
                       left ? 'md:col-start-1 md:pr-12 md:text-right' : 'md:col-start-2 md:pl-12'
                     }`}
                   >
@@ -80,6 +80,23 @@ export function Journey() {
                       <p className="mt-3 text-pretty text-sm leading-relaxed text-muted">{step.description}</p>
                     </div>
                   </motion.div>
+
+                  {/* Faded echo filling the opposite side on desktop */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none hidden md:flex md:items-center md:py-6 ${
+                      left ? 'md:col-start-2 md:justify-start md:pl-12' : 'md:col-start-1 md:justify-end md:pr-12'
+                    }`}
+                  >
+                    <div className={`flex items-center gap-4 ${left ? '' : 'flex-row-reverse'}`}>
+                      <span className="select-none font-display text-7xl font-bold leading-none text-fg/[0.06]">
+                        {step.number}
+                      </span>
+                      <span className="grid h-14 w-14 place-items-center rounded-2xl border border-dashed border-line text-accent/30">
+                        <Icon name={step.icon} className="h-6 w-6" />
+                      </span>
+                    </div>
+                  </div>
                 </li>
               )
             })}

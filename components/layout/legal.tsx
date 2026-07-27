@@ -42,7 +42,7 @@ export function LegalPage({
           <p className="mt-6 text-pretty leading-relaxed text-muted">{intro}</p>
         </Reveal>
 
-        <div className="mt-10 rounded-2xl border border-line bg-accent-soft/40 p-4 text-sm text-muted">
+        <div className="mt-10 rounded-2xl border border-line bg-accent-soft p-4 text-sm text-muted">
           This is placeholder policy content for demonstration. Replace it with your own
           legally reviewed policy before launch.
         </div>

@@ -49,13 +49,13 @@ export function HeroVisual() {
           <svg viewBox="0 0 300 110" className="w-full" fill="none">
             <defs>
               <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+                <stop offset="0%" stopColor="rgb(var(--accent))" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="rgb(var(--accent))" stopOpacity="0" />
               </linearGradient>
             </defs>
             <motion.path
               d="M0 82 C 40 78, 55 60, 90 58 S 150 70, 185 44 S 250 20, 300 14"
-              stroke="var(--accent)"
+              stroke="rgb(var(--accent))"
               strokeWidth="2.5"
               strokeLinecap="round"
               initial={reduce ? undefined : { pathLength: 0 }}

@@ -15,15 +15,16 @@ const config: Config = {
     },
     extend: {
       colors: {
-        bg: 'var(--bg)',
+        // bg/fg/accent are RGB-channel vars → support /opacity modifiers.
+        bg: 'rgb(var(--bg) / <alpha-value>)',
         surface: 'var(--surface)',
         'surface-2': 'var(--surface-2)',
-        fg: 'var(--fg)',
+        fg: 'rgb(var(--fg) / <alpha-value>)',
         muted: 'var(--muted)',
         subtle: 'var(--subtle)',
         line: 'var(--line)',
         accent: {
-          DEFAULT: 'var(--accent)',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
           strong: 'var(--accent-strong)',
           soft: 'var(--accent-soft)',
           contrast: 'var(--accent-contrast)',

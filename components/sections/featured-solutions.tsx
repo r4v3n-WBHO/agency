@@ -42,7 +42,7 @@ export function FeaturedSolutions() {
                       'group flex shrink-0 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-300 lg:w-full',
                       isActive
                         ? 'border-accent/30 bg-surface shadow-soft'
-                        : 'border-line bg-surface/50 hover:bg-surface',
+                        : 'border-line bg-surface-2 hover:bg-surface',
                     )}
                   >
                     <span
@@ -69,8 +69,8 @@ export function FeaturedSolutions() {
           </Reveal>
 
           {/* Detail panel */}
-          <Reveal delay={0.08}>
-            <div className="relative min-h-[340px] overflow-hidden rounded-4xl border border-line bg-surface p-8 shadow-soft sm:p-10">
+          <Reveal delay={0.08} className="h-full">
+            <div className="relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-4xl border border-line bg-surface p-8 shadow-soft sm:p-10">
               <div className="accent-glow absolute -right-16 -top-16 h-64 w-64 blur-2xl" />
               <AnimatePresence mode="wait">
                 <motion.div
@@ -79,7 +79,7 @@ export function FeaturedSolutions() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative flex flex-col gap-6"
+                  className="relative flex flex-1 flex-col justify-center gap-6"
                 >
                   <span className="grid h-14 w-14 place-items-center rounded-2xl border border-line bg-surface-2 text-accent">
                     <Icon name={current.icon} className="h-7 w-7" />

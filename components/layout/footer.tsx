@@ -17,9 +17,9 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-line bg-surface">
-      <Container className="py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
-          <div className="flex flex-col gap-6">
+      <Container className="py-20 sm:py-24">
+        <div className="grid gap-14 lg:grid-cols-[1.3fr_1.7fr] lg:gap-20">
+          <div className="flex flex-col gap-7">
             <Logo />
             <p className="max-w-xs text-pretty text-sm leading-relaxed text-muted">
               A digital transformation consultancy. We help businesses replace manual processes with
@@ -42,11 +42,11 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:pt-1">
             {footerNav.map((col) => (
               <div key={col.title} className="flex flex-col gap-4">
                 <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">{col.title}</h3>
-                <ul className="flex flex-col gap-3">
+                <ul className="flex flex-col gap-3.5">
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <Link href={link.href} className="text-sm text-muted transition-colors hover:text-fg">
@@ -60,7 +60,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 border-t border-line pt-8 text-sm text-muted sm:grid-cols-3">
+        <div className="mt-16 grid gap-4 border-t border-line pt-10 text-sm text-muted sm:grid-cols-3">
           <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2 hover:text-fg">
             <Mail className="h-4 w-4 text-accent" strokeWidth={1.7} />
             {siteConfig.email}
