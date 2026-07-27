@@ -62,6 +62,21 @@ Payload) can hydrate it at build time with minimal refactoring.
 Icons are referenced by string key (see `components/ui/icon.tsx`) so the content
 layer stays free of React imports.
 
+## Deployment (GitHub Pages)
+
+The site is a **static export** (`output: 'export'`). A GitHub Actions workflow
+(`.github/workflows/deploy.yml`) builds and publishes it to GitHub Pages on
+every push to `main`.
+
+Because this is a project repo, Pages serves it from a sub-path
+(`https://<user>.github.io/agency/`). The build sets `GITHUB_PAGES=true`, which
+applies `basePath: '/agency'`. Local `npm run dev` / `npm run build` stay at the
+root — no base path.
+
+First deploy: push to `main` and let the workflow run. It enables Pages
+automatically (Actions source). To host elsewhere at the root, deploy the `out/`
+folder from a normal `npm run build` (without `GITHUB_PAGES`).
+
 ## Notes before launch
 
 - Set `siteConfig.url`, contact details and social links in `lib/site.ts`.

@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
+import Link from 'next/link'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { SectionHeading } from '@/components/ui/section-heading'
@@ -59,13 +60,13 @@ function ServiceCard({ service, className, featured }: { service: Service; class
         </ul>
 
         <div className="mt-auto pt-6">
-          <a
+          <Link
             href="/#contact"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-fg transition-colors hover:text-accent"
           >
             Learn more
             <ArrowUpRight className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </div>

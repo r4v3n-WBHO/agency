@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CalendarClock } from 'lucide-react'
 
@@ -30,13 +31,13 @@ export function MobileCTA() {
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         >
-          <a
+          <Link
             href="/#contact"
             className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-fg text-base font-medium text-bg shadow-soft-lg"
           >
             <CalendarClock className="h-5 w-5" strokeWidth={1.7} />
             Book a discovery call
-          </a>
+          </Link>
         </motion.div>
       )}
     </AnimatePresence>

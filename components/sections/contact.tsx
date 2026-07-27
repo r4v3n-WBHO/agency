@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight, CalendarClock, Check, Loader2, Mail, MapPin, Phone } from 'lucide-react'
 import { Container } from '@/components/ui/container'
@@ -169,13 +170,13 @@ function Aside() {
             </span>
           ))}
         </div>
-        <a
-          href="/#"
+        <Link
+          href="/#contact"
           className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-accent"
         >
           Open scheduling
           <ArrowRight className="h-4 w-4" />
-        </a>
+        </Link>
       </div>
 
       {/* Map placeholder */}
