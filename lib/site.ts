@@ -1,0 +1,72 @@
+/**
+ * Site-wide configuration. Centralised so branding, contact details and
+ * navigation can be swapped without touching component code — and so a
+ * headless CMS can later hydrate these values at build time.
+ */
+export const siteConfig = {
+  name: 'Helix',
+  legalName: 'Helix Digital Transformation',
+  tagline: 'Transforming Businesses Through Technology',
+  description:
+    'Helix is a digital transformation consultancy. We design digital experiences, automate operations, build intelligent software, and help businesses grow through practical digital transformation.',
+  // Replace with the production domain before launch.
+  url: 'https://helix.example.com',
+  locale: 'en_ZA',
+  email: 'hello@helix.example.com',
+  phone: '+27 21 000 0000',
+  phoneHref: 'tel:+27210000000',
+  address: {
+    line1: 'The Foundry, 1 Harbour Road',
+    line2: 'Cape Town, 8001',
+    country: 'South Africa',
+  },
+  socials: {
+    linkedin: 'https://www.linkedin.com/',
+    x: 'https://x.com/',
+    github: 'https://github.com/',
+    instagram: 'https://www.instagram.com/',
+  },
+} as const
+
+export type NavItem = { label: string; href: string }
+
+export const primaryNav: NavItem[] = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Approach', href: '/#journey' },
+  { label: 'Solutions', href: '/#solutions' },
+  { label: 'Work', href: '/#case-studies' },
+  { label: 'FAQ', href: '/#faq' },
+]
+
+export const footerNav: { title: string; links: NavItem[] }[] = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'Digital Strategy', href: '/#services' },
+      { label: 'AI & Automation', href: '/#services' },
+      { label: 'Software Development', href: '/#services' },
+      { label: 'Digital Presence', href: '/#services' },
+      { label: 'Ongoing Support', href: '/#services' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'Our Approach', href: '/#journey' },
+      { label: 'Case Studies', href: '/#case-studies' },
+      { label: 'Industries', href: '/#industries' },
+      { label: 'Careers', href: '/careers' },
+      { label: 'Contact', href: '/#contact' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Insights', href: '/blog' },
+      { label: 'Guides & Tools', href: '/resources' },
+      { label: 'Company Profile', href: '/resources' },
+      { label: 'Privacy', href: '/#' },
+      { label: 'Terms', href: '/#' },
+    ],
+  },
+]
