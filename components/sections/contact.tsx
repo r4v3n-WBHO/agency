@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight, CalendarClock, Check, ChevronDown, Loader2, Mail, MapPin, Phone } from 'lucide-react'
 import { Container } from '@/components/ui/container'
@@ -35,6 +34,15 @@ function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNo
 // submissions. If unset, the form falls back to opening a pre-filled email so
 // it still works on a static host with no backend.
 const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT
+
+// Set NEXT_PUBLIC_BOOKING_URL to a real scheduler (Cal.com / Calendly). Until
+// then, "Open scheduling" opens a pre-filled booking email so it still works.
+const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL
+const bookingHref =
+  BOOKING_URL ||
+  `mailto:${siteConfig.email}?subject=${encodeURIComponent('Book a discovery call')}&body=${encodeURIComponent(
+    "Hi Helix team,\n\nI'd like to book a 30-minute discovery call. A few times that suit me:\n\n- \n- \n\nThanks,",
+  )}`
 
 function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
@@ -220,13 +228,15 @@ function Aside() {
             </span>
           ))}
         </div>
-        <Link
-          href="/#contact"
+        <a
+          href={bookingHref}
+          target={BOOKING_URL ? '_blank' : undefined}
+          rel={BOOKING_URL ? 'noopener noreferrer' : undefined}
           className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-accent"
         >
           Open scheduling
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </a>
       </div>
 
       {/* Map placeholder */}
@@ -250,15 +260,35 @@ function Aside() {
           </div>
         </div>
       </div>
+    </div>
+  )
+}
 
-      {/* Quick contact */}
-      <div className="flex flex-col gap-3 rounded-4xl border border-line bg-surface p-6 shadow-soft">
-        <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2.5 text-sm hover:text-accent">
-          <Mail className="h-4 w-4 text-accent" strokeWidth={1.8} />
+/** Full-width contact bar spanning the whole section. */
+function ContactBar() {
+  return (
+    <div className="flex flex-col gap-5 rounded-4xl border border-line bg-surface p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div>
+        <h3 className="font-medium">Prefer to reach us directly?</h3>
+        <p className="mt-1 text-sm text-muted">We reply to every message within one business day.</p>
+      </div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <a
+          href={`mailto:${siteConfig.email}`}
+          className="group inline-flex items-center gap-3 rounded-2xl border border-line bg-surface-2 px-4 py-3 text-sm font-medium transition-colors hover:border-accent/30"
+        >
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+            <Mail className="h-4 w-4" strokeWidth={1.8} />
+          </span>
           {siteConfig.email}
         </a>
-        <a href={siteConfig.phoneHref} className="inline-flex items-center gap-2.5 text-sm hover:text-accent">
-          <Phone className="h-4 w-4 text-accent" strokeWidth={1.8} />
+        <a
+          href={siteConfig.phoneHref}
+          className="group inline-flex items-center gap-3 rounded-2xl border border-line bg-surface-2 px-4 py-3 text-sm font-medium transition-colors hover:border-accent/30"
+        >
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+            <Phone className="h-4 w-4" strokeWidth={1.8} />
+          </span>
           {siteConfig.phone}
         </a>
       </div>
@@ -283,6 +313,9 @@ export function Contact() {
             <Aside />
           </Reveal>
         </div>
+        <Reveal delay={0.15} className="mt-6">
+          <ContactBar />
+        </Reveal>
       </Container>
     </section>
   )
