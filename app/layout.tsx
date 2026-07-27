@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import { siteConfig } from '@/lib/site'
 import { ThemeProvider } from '@/components/providers/theme-provider'
+import { SmoothScroll } from '@/components/providers/smooth-scroll'
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
 import { MobileCTA } from '@/components/layout/mobile-cta'
@@ -108,17 +109,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen antialiased">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
-          >
-            Skip to content
-          </a>
-          <Navbar />
-          <main id="main">{children}</main>
-          <Footer />
-          <MobileCTA />
-          <CookieBanner />
+          <SmoothScroll>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
+            >
+              Skip to content
+            </a>
+            <Navbar />
+            <main id="main">{children}</main>
+            <Footer />
+            <MobileCTA />
+            <CookieBanner />
+          </SmoothScroll>
         </ThemeProvider>
       </body>
     </html>

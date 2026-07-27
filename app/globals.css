@@ -147,6 +147,24 @@
   }
 }
 
+/* Lenis smooth scroll — active only when the provider mounts (adds .lenis). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 /* Respect reduced-motion preferences globally. */
 @media (prefers-reduced-motion: reduce) {
   html {

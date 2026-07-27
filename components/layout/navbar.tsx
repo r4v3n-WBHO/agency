@@ -9,7 +9,14 @@ import { cn } from '@/lib/utils'
 import { Container } from '@/components/ui/container'
 import { Logo } from '@/components/ui/logo'
 import { Button } from '@/components/ui/button'
+import { scrollToHash } from '@/components/providers/smooth-scroll'
 import { ThemeToggle } from './theme-toggle'
+
+/** Close the drawer, then smooth-scroll to the target once scroll is unlocked. */
+function hashOf(href: string) {
+  const i = href.indexOf('#')
+  return i === -1 ? '' : href.slice(i)
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -93,6 +100,7 @@ export function Navbar() {
           >
             <div className="absolute inset-0 bg-fg/20 backdrop-blur-sm" onClick={() => setOpen(false)} />
             <motion.div
+              data-mobile-drawer
               className="absolute inset-x-3 top-3 rounded-3xl border border-line bg-surface p-5 shadow-soft-lg"
               initial={{ opacity: 0, y: -16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -120,7 +128,17 @@ export function Navbar() {
                   >
                     <Link
                       href={item.href}
-                      onClick={() => setOpen(false)}
+                      onClick={(e) => {
+                        const hash = hashOf(item.href)
+                        if (hash && document.querySelector(hash)) {
+                          e.preventDefault()
+                          setOpen(false)
+                          // Wait for the scroll lock to lift before scrolling.
+                          window.setTimeout(() => scrollToHash(hash), 90)
+                        } else {
+                          setOpen(false)
+                        }
+                      }}
                       className="flex items-center justify-between border-b border-line py-4 text-lg font-medium"
                     >
                       {item.label}
@@ -129,7 +147,16 @@ export function Navbar() {
                   </motion.div>
                 ))}
               </div>
-              <Button href="/#contact" size="lg" className="mt-6 w-full" onClick={() => setOpen(false)}>
+              <Button
+                href="/#contact"
+                size="lg"
+                className="mt-6 w-full"
+                onClick={(e) => {
+                  e.preventDefault()
+                  setOpen(false)
+                  window.setTimeout(() => scrollToHash('#contact'), 90)
+                }}
+              >
                 Book a discovery call
                 <ArrowRight className="h-4 w-4" />
               </Button>

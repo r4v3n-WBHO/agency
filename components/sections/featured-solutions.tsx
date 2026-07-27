@@ -27,7 +27,10 @@ export function FeaturedSolutions() {
         <div className="mt-14 grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
           {/* Selector list */}
           <Reveal>
-            <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+            <div
+              data-lenis-prevent
+              className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+            >
               {solutions.map((s, i) => {
                 const isActive = i === active
                 return (
