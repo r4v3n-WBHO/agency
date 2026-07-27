@@ -9,8 +9,9 @@ export const siteConfig = {
   tagline: 'Transforming Businesses Through Technology',
   description:
     'Helix is a digital transformation consultancy. We design digital experiences, automate operations, build intelligent software, and help businesses grow through practical digital transformation.',
-  // Replace with the production domain before launch.
-  url: 'https://helix.example.com',
+  // Live (temporary) deployment URL. Replace with the production domain once
+  // a custom domain is connected — canonical, sitemap and JSON-LD use this.
+  url: 'https://r4v3n-wbho.github.io/agency',
   locale: 'en_ZA',
   email: 'hello@helix.example.com',
   phone: '+27 21 000 0000',
@@ -65,8 +66,8 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { label: 'Insights', href: '/blog' },
       { label: 'Guides & Tools', href: '/resources' },
       { label: 'Company Profile', href: '/resources' },
-      { label: 'Privacy', href: '/#' },
-      { label: 'Terms', href: '/#' },
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Terms', href: '/terms' },
     ],
   },
 ]

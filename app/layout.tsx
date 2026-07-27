@@ -15,7 +15,9 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  // Origin only — Next applies the configured basePath to metadata image
+  // routes, so including the sub-path here would double it (/agency/agency/…).
+  metadataBase: new URL(new URL(siteConfig.url).origin),
   title: {
     default: `${siteConfig.name} — Digital Transformation Consultancy`,
     template: `%s — ${siteConfig.name}`,

@@ -80,10 +80,10 @@ export function Footer() {
             © {year} {siteConfig.legalName}. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/#" className="hover:text-fg">
+            <Link href="/privacy" className="hover:text-fg">
               Privacy
             </Link>
-            <Link href="/#" className="hover:text-fg">
+            <Link href="/terms" className="hover:text-fg">
               Terms
             </Link>
             <span className="inline-flex items-center gap-1.5">

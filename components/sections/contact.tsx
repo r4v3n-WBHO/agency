@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowRight, CalendarClock, Check, Loader2, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, CalendarClock, Check, ChevronDown, Loader2, Mail, MapPin, Phone } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { Reveal } from '@/components/ui/reveal'
@@ -31,15 +31,50 @@ function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNo
   )
 }
 
+// Set NEXT_PUBLIC_FORM_ENDPOINT to a Formspree/Getform/Basin URL to receive
+// submissions. If unset, the form falls back to opening a pre-filled email so
+// it still works on a static host with no backend.
+const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT
+
 function ContactForm() {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'done'>('idle')
+  const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
     setStatus('loading')
-    // Placeholder submit — replace with a real API route / form provider.
-    await new Promise((r) => setTimeout(r, 1400))
-    setStatus('done')
+
+    try {
+      if (FORM_ENDPOINT) {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        })
+        if (!res.ok) throw new Error('Request failed')
+      } else {
+        // No endpoint configured — open a pre-filled email as a graceful fallback.
+        const get = (k: string) => String(data.get(k) ?? '')
+        const body = [
+          `Name: ${get('name')}`,
+          `Company: ${get('company')}`,
+          `Email: ${get('email')}`,
+          `Phone: ${get('phone')}`,
+          `Project type: ${get('projectType')}`,
+          `Budget: ${get('budget')}`,
+          '',
+          get('message'),
+        ].join('\n')
+        const subject = `New enquiry from ${get('name') || 'the website'}`
+        window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+          subject,
+        )}&body=${encodeURIComponent(body)}`
+      }
+      setStatus('done')
+    } catch {
+      setStatus('error')
+    }
   }
 
   if (status === 'done') {
@@ -85,25 +120,31 @@ function ContactForm() {
         </div>
         <div>
           <Label htmlFor="projectType">Project type</Label>
-          <select id="projectType" name="projectType" className={cn(fieldClass, 'appearance-none')} defaultValue="">
-            <option value="" disabled>
-              Select an option
-            </option>
-            {projectTypes.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
+          <div className="relative">
+            <select id="projectType" name="projectType" className={cn(fieldClass, 'appearance-none pr-10')} defaultValue="">
+              <option value="" disabled>
+                Select an option
+              </option>
+              {projectTypes.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
+          </div>
         </div>
         <div>
           <Label htmlFor="budget">Budget</Label>
-          <select id="budget" name="budget" className={cn(fieldClass, 'appearance-none')} defaultValue="">
-            <option value="" disabled>
-              Select a range
-            </option>
-            {budgets.map((b) => (
-              <option key={b}>{b}</option>
-            ))}
-          </select>
+          <div className="relative">
+            <select id="budget" name="budget" className={cn(fieldClass, 'appearance-none pr-10')} defaultValue="">
+              <option value="" disabled>
+                Select a range
+              </option>
+              {budgets.map((b) => (
+                <option key={b}>{b}</option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
+          </div>
         </div>
         <div className="sm:col-span-2">
           <Label htmlFor="message">Message</Label>
@@ -135,6 +176,15 @@ function ContactForm() {
           </>
         )}
       </button>
+      {status === 'error' && (
+        <p className="mt-3 text-sm text-red-500" role="alert">
+          Something went wrong. Please try again, or email us directly at{' '}
+          <a href={`mailto:${siteConfig.email}`} className="underline">
+            {siteConfig.email}
+          </a>
+          .
+        </p>
+      )}
       <p className="mt-3 text-xs text-subtle">
         By submitting, you agree to our processing of your details to respond to your enquiry.
       </p>

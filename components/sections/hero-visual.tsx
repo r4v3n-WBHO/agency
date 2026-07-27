@@ -27,7 +27,7 @@ export function HeroVisual() {
       {/* Main analytics card */}
       <motion.div
         {...wrap(0, 8)}
-        className="absolute left-1/2 top-1/2 w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-line bg-surface p-5 shadow-soft-lg"
+        className="absolute left-1/2 top-1/2 z-20 w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-line bg-surface p-5 shadow-soft-lg"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -94,7 +94,7 @@ export function HeroVisual() {
       {/* Floating: AI agent node */}
       <motion.div
         {...wrap(1.2, 14)}
-        className="absolute -left-1 top-6 w-[46%] rounded-2xl border border-line bg-surface p-3.5 shadow-soft sm:-left-3"
+        className="absolute -left-1 top-6 z-10 w-[46%] rounded-2xl border border-line bg-surface p-3.5 shadow-soft sm:-left-3"
       >
         <div className="flex items-center gap-2">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-fg text-bg">
@@ -112,7 +112,7 @@ export function HeroVisual() {
       {/* Floating: automation pulse */}
       <motion.div
         {...wrap(0.6, 12)}
-        className="absolute -right-1 top-16 w-[42%] rounded-2xl border border-line bg-surface p-3.5 shadow-soft sm:-right-3"
+        className="absolute -right-1 top-16 z-30 w-[42%] rounded-2xl border border-line bg-surface p-3.5 shadow-soft sm:-right-3"
       >
         <div className="flex items-center justify-between">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent-soft text-accent">
@@ -132,7 +132,7 @@ export function HeroVisual() {
       {/* Floating: workflow chip */}
       <motion.div
         {...wrap(1.8, 12)}
-        className="absolute -left-2 bottom-10 flex items-center gap-2 rounded-2xl border border-line bg-surface px-3.5 py-2.5 shadow-soft sm:-left-4"
+        className="absolute -left-2 bottom-10 z-30 flex items-center gap-2 rounded-2xl border border-line bg-surface px-3.5 py-2.5 shadow-soft sm:-left-4"
       >
         <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent-soft text-accent">
           <Workflow className="h-4 w-4" strokeWidth={1.8} />
@@ -150,7 +150,7 @@ export function HeroVisual() {
       {/* Floating: integration done */}
       <motion.div
         {...wrap(2.2, 10)}
-        className="absolute -right-2 bottom-16 flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 shadow-soft sm:-right-4"
+        className="absolute -right-2 bottom-16 z-30 flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 shadow-soft sm:-right-4"
       >
         <span className="grid h-6 w-6 place-items-center rounded-full bg-accent text-accent-contrast">
           <Check className="h-3.5 w-3.5" strokeWidth={2.4} />
