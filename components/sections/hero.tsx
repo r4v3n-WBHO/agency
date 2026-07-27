@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Play, Star } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { Button } from '@/components/ui/button'
-import { Magnetic } from '@/components/ui/magnetic'
 import { HeroVisual } from './hero-visual'
 
 const container = {
@@ -61,18 +60,19 @@ export function Hero() {
             </motion.p>
 
             <motion.div {...childProps} className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Magnetic>
-                <Button href="/#contact" size="lg">
-                  Book a discovery call
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </Button>
-              </Magnetic>
-              <Magnetic strength={0.25}>
-                <Button href="/#case-studies" variant="secondary" size="lg">
-                  <Play className="h-4 w-4 fill-current" />
-                  View our work
-                </Button>
-              </Magnetic>
+              <Button href="/#contact" size="lg" className="hover:translate-y-0 hover:scale-[1.03]">
+                Book a discovery call
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Button>
+              <Button
+                href="/#case-studies"
+                variant="secondary"
+                size="lg"
+                className="hover:translate-y-0 hover:scale-[1.03]"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                View our work
+              </Button>
             </motion.div>
 
             <motion.p {...childProps} className="text-sm text-subtle">
