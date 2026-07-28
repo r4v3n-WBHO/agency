@@ -114,7 +114,7 @@ function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-4xl border border-line bg-surface p-6 shadow-soft sm:p-8"
+      className="flex h-full flex-col rounded-4xl border border-line bg-surface p-6 shadow-soft sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -282,11 +282,11 @@ export function Contact() {
             HAS_BOOKING ? 'grid gap-6 lg:grid-cols-2 lg:items-stretch' : 'mx-auto max-w-2xl',
           )}
         >
-          <Reveal>
+          <Reveal className={cn(HAS_BOOKING && 'h-full')}>
             <ContactForm />
           </Reveal>
           {HAS_BOOKING && (
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="h-full">
               <BookingCalendar />
             </Reveal>
           )}

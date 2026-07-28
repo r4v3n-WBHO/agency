@@ -15,10 +15,12 @@ const CAL_NS = 'discovery'
 /**
  * Inline Cal.com scheduler. Renders a real, availability-aware booking
  * calendar (themed to match the site) only when siteConfig.calLink is set.
- * Replaces the removed hand-drawn placeholder grid, which faked availability.
  *
- * The <Cal> element is always mounted in a sized container so it can inject
- * its iframe; getCalApi is used purely to apply brand theming once ready.
+ * hideEventTypeDetails removes Cal's left panel (organiser name/avatar, event
+ * title, location/video, description) so only the calendar + time slots show.
+ * The iframe is absolutely positioned inside a flex-filled box so this column's
+ * height is driven by the sibling form — keeping the two cards the same size —
+ * and the calendar scrolls internally rather than dictating the row height.
  */
 export function BookingCalendar() {
   const { resolvedTheme } = useTheme()
@@ -32,7 +34,8 @@ export function BookingCalendar() {
       cal('ui', {
         // Emerald accent to match --accent.
         styles: { branding: { brandColor: '#10b981' } },
-        hideEventTypeDetails: false,
+        // Hide the event-details panel (name, avatar, title, location, video).
+        hideEventTypeDetails: true,
         layout: 'month_view',
       })
     })()
@@ -51,17 +54,22 @@ export function BookingCalendar() {
         </span>
         <div>
           <h3 className="font-medium leading-tight">Book a call directly</h3>
-          <p className="text-xs text-muted">Pick a time that suits you — no back-and-forth.</p>
+          <p className="text-xs text-muted">Pick a date, then choose a time that suits you.</p>
         </div>
       </div>
 
-      <div className="min-h-[600px] flex-1 overflow-auto rounded-2xl">
-        <Cal
-          namespace={CAL_NS}
-          calLink={CAL_LINK}
-          style={{ width: '100%', height: '100%', minHeight: '600px', overflow: 'scroll' }}
-          config={{ layout: 'month_view', theme: resolvedTheme === 'dark' ? 'dark' : 'light' }}
-        />
+      {/* min-h keeps the calendar usable when stacked on mobile; on desktop
+          flex-1 fills the card and the absolute layer stops the iframe's own
+          height from stretching the row. */}
+      <div className="relative min-h-[560px] flex-1 overflow-hidden rounded-2xl">
+        <div className="absolute inset-0 overflow-y-auto">
+          <Cal
+            namespace={CAL_NS}
+            calLink={CAL_LINK}
+            style={{ width: '100%', height: '100%' }}
+            config={{ layout: 'month_view', theme: resolvedTheme === 'dark' ? 'dark' : 'light' }}
+          />
+        </div>
       </div>
     </div>
   )
