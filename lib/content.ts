@@ -230,6 +230,57 @@ export const techStack: string[] = [
   'Microsoft 365', 'Google Cloud', 'Power Automate', 'n8n', 'Make', 'Zapier',
 ]
 
+/* ---------------------------------------------------------------- Founder */
+
+export const founder = {
+  name: 'Revan Lombard',
+  title: 'Founder & Lead Engineer',
+  initials: 'RL',
+  // Framed as personal experience and capability — never as a client
+  // engagement of the business. Employer and identifying scale details are
+  // deliberately omitted. See lib/site.ts for the same discipline on NAP.
+  bio: [
+    'I build digital systems for how businesses actually work. Over the past five years — the last three in enterprise construction technology — I have developed platforms that digitise operations on the ground.',
+    'That means replacing paper forms with mobile and WhatsApp workflows, turning scattered spreadsheets into live dashboards, and using AI to surface insight and help teams build and complete forms faster.',
+    'I work hands-on across the full stack every day, with AI-assisted development as part of my toolkit. This is how I bring that same capability to businesses that do not have it in-house.',
+  ],
+  skills: ['JavaScript', 'TypeScript', 'Python', 'C#', 'Vue', 'HTML & CSS', 'AI & Automation'],
+  tools: ['VS Code', 'Cursor', 'Firebase', 'Power BI', 'Claude'],
+  languages: ['English', 'Afrikaans'],
+}
+
+/* ------------------------------------------------------ Proven capability */
+
+// A single, real capability example — anonymised. Attributed to the founder's
+// experience, not presented as a client the business served. Outcomes are
+// stated qualitatively; add measured figures here only once they are confirmed
+// and cleared as non-confidential.
+export const flagship: {
+  eyebrow: string
+  sector: string
+  title: string
+  problem: string
+  build: string
+  outcomes: { icon: IconKey; text: string }[]
+  disclosure: string
+} = {
+  eyebrow: 'Proven capability',
+  sector: 'Construction & field operations',
+  title: 'Replacing paper, spreadsheets and clunky software with one system',
+  problem:
+    'A large construction operation was running critical site processes on paper, disconnected spreadsheets and several third-party platforms — expensive, hard to integrate, and giving leadership little real visibility into the business.',
+  build:
+    'A custom web and mobile platform, with WhatsApp-based form flows, that replaced the paper and consolidated the tools: digital site forms, user and location management, live data visualisation, and AI assistance for building forms and surfacing insight.',
+  outcomes: [
+    { icon: 'workflow', text: 'Paper forms replaced with mobile and WhatsApp workflows' },
+    { icon: 'boxes', text: 'Several costly third-party platforms consolidated into one' },
+    { icon: 'chart', text: 'Live, decision-ready visibility for leadership' },
+    { icon: 'users', text: 'Adopted at enterprise scale by thousands of field users' },
+  ],
+  disclosure:
+    'Built by our founder within an enterprise construction environment, and shared here as a capability example. Client and project details are withheld.',
+}
+
 /* ------------------------------------------------------------------------ FAQ */
 
 export const faqs: { question: string; answer: string }[] = [

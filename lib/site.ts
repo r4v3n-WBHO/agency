@@ -6,9 +6,9 @@
 export const siteConfig = {
   name: 'Helix',
   legalName: 'Helix Digital Transformation',
-  tagline: 'Transforming Businesses Through Technology',
+  tagline: 'Digital systems for operations still running on paper',
   description:
-    'Helix is a digital transformation consultancy. We design digital experiences, automate operations, build intelligent software, and help businesses grow through practical digital transformation.',
+    'We digitise the work still running on paper, spreadsheets and phone calls — custom web and mobile apps, automation and AI, including WhatsApp workflows and live dashboards. Built by an engineer with enterprise-scale experience.',
   // Live (temporary) deployment URL. Replace with the production domain once
   // a custom domain is connected — canonical, sitemap and JSON-LD use this.
   url: 'https://r4v3n-wbho.github.io/agency',
@@ -58,6 +58,8 @@ export const primaryNav: NavItem[] = [
   { label: 'Services', href: '/#services' },
   { label: 'Approach', href: '/#journey' },
   { label: 'Solutions', href: '/#solutions' },
+  { label: 'Work', href: '/#work' },
+  { label: 'About', href: '/#about' },
   { label: 'FAQ', href: '/#faq' },
 ]
 
@@ -76,6 +78,8 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     title: 'Company',
     links: [
       { label: 'Our Approach', href: '/#journey' },
+      { label: 'Work', href: '/#work' },
+      { label: 'About', href: '/#about' },
       { label: 'Industries', href: '/#industries' },
       { label: 'Contact', href: '/#contact' },
     ],

@@ -5,6 +5,8 @@ import { Journey } from '@/components/sections/journey'
 import { FeaturedSolutions } from '@/components/sections/featured-solutions'
 import { Industries } from '@/components/sections/industries'
 import { TechStack } from '@/components/sections/tech-stack'
+import { Capability } from '@/components/sections/capability'
+import { Founder } from '@/components/sections/founder'
 import { FAQ } from '@/components/sections/faq'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { Contact } from '@/components/sections/contact'
@@ -45,6 +47,8 @@ export default function HomePage() {
       <FeaturedSolutions />
       <Industries />
       <TechStack />
+      <Capability />
+      <Founder />
       <FAQ />
       <FinalCTA />
       <Contact />

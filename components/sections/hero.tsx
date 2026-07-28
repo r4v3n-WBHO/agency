@@ -37,15 +37,17 @@ export function Hero() {
               {...childProps}
               className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
             >
-              Transforming businesses through <span className="gradient-text">technology</span>
+              We digitise the work still running on{' '}
+              <span className="gradient-text">paper and spreadsheets</span>
             </motion.h1>
 
             <motion.p
               {...childProps}
               className="max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
             >
-              We design digital experiences, automate operations, build intelligent software, and help
-              businesses grow through practical digital transformation.
+              Custom web and mobile apps, automation and AI — from digital forms and WhatsApp workflows to
+              live dashboards that finally give you a clear view of your business. Built by an engineer who
+              has shipped them at enterprise scale.
             </motion.p>
 
             <motion.div {...childProps} className="flex flex-col gap-3 sm:flex-row sm:items-center">
