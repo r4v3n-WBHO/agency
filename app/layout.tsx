@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import { siteConfig } from '@/lib/site'
+import { siteConfig, canonicalFor, ogImageUrl } from '@/lib/site'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { SmoothScroll } from '@/components/providers/smooth-scroll'
 import { Navbar } from '@/components/layout/navbar'
@@ -45,20 +45,20 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — Digital Transformation Consultancy`,
     description: siteConfig.description,
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: siteConfig.name }],
+    images: [{ url: ogImageUrl, width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} — Digital Transformation Consultancy`,
     description: siteConfig.description,
-    images: ['/opengraph-image'],
+    images: [ogImageUrl],
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
-  alternates: { canonical: siteConfig.url },
+  alternates: { canonical: canonicalFor('/') },
 }
 
 export const viewport: Viewport = {
@@ -70,6 +70,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
+// Only emit contact fields we can actually stand behind — blank template
+// values must not appear in structured data.
+const sameAs = Object.values(siteConfig.socials).filter(Boolean)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -77,15 +80,8 @@ const jsonLd = {
   alternateName: siteConfig.name,
   description: siteConfig.description,
   url: siteConfig.url,
-  email: siteConfig.email,
-  telephone: siteConfig.phone,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: siteConfig.address.line1,
-    addressLocality: 'Cape Town',
-    postalCode: '8001',
-    addressCountry: 'ZA',
-  },
+  ...(siteConfig.email ? { email: siteConfig.email } : {}),
+  ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
   areaServed: 'Worldwide',
   knowsAbout: [
     'Digital Transformation',
@@ -95,7 +91,7 @@ const jsonLd = {
     'Workflow Automation',
     'System Integrations',
   ],
-  sameAs: Object.values(siteConfig.socials),
+  ...(sameAs.length ? { sameAs } : {}),
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/site'
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url
   const now = new Date()
-  const routes = ['', '/blog', '/careers', '/resources']
+  const routes = ['', '/blog', '/resources']
   return routes.map((route) => ({
     url: `${base}${route}`,
     lastModified: now,

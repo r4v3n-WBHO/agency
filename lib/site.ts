@@ -6,28 +6,51 @@
 export const siteConfig = {
   name: 'Helix',
   legalName: 'Helix Digital Transformation',
-  tagline: 'Transforming Businesses Through Technology',
+  tagline: 'Digital systems for operations still running on paper',
   description:
-    'Helix is a digital transformation consultancy. We design digital experiences, automate operations, build intelligent software, and help businesses grow through practical digital transformation.',
+    'We digitise the work still running on paper, spreadsheets and phone calls — custom web and mobile apps, automation and AI, including WhatsApp workflows and live dashboards. Built by an engineer with enterprise-scale experience.',
   // Live (temporary) deployment URL. Replace with the production domain once
   // a custom domain is connected — canonical, sitemap and JSON-LD use this.
   url: 'https://r4v3n-wbho.github.io/agency',
   locale: 'en_ZA',
-  email: 'hello@helix.example.com',
-  phone: '+27 21 000 0000',
-  phoneHref: 'tel:+27210000000',
+  // Contact details are intentionally blank until real, deliverable ones exist.
+  // The previous template values (a .example.com email that cannot receive
+  // mail, a 000-0000 phone and a fictional address) have been removed. Every
+  // UI/JSON-LD usage guards on these being truthy, so blanks render nothing
+  // rather than fake details. Fill these in when the real ones are ready.
+  email: '',
+  phone: '',
+  phoneHref: '',
   address: {
-    line1: 'The Foundry, 1 Harbour Road',
-    line2: 'Cape Town, 8001',
+    line1: '',
+    line2: '',
     country: 'South Africa',
   },
+  // Real profiles only — template placeholders (bare linkedin.com etc.) removed.
+  // Add each URL when the account exists; the footer hides empty ones.
   socials: {
-    linkedin: 'https://www.linkedin.com/',
-    x: 'https://x.com/',
-    github: 'https://github.com/',
-    instagram: 'https://www.instagram.com/',
+    linkedin: '',
+    x: '',
+    github: '',
+    instagram: '',
   },
 } as const
+
+/**
+ * Build a production-absolute, trailing-slashed canonical URL for a route.
+ * Each page must set its own canonical via `alternates` — otherwise every page
+ * inherits the root layout's canonical and Google treats them as duplicates of
+ * the homepage. `siteConfig.url` is always the production origin+basePath, so
+ * these are correct even in local builds (canonicals must be prod-absolute).
+ */
+export function canonicalFor(path = '/'): string {
+  const base = siteConfig.url.replace(/\/$/, '')
+  const clean = `/${path}`.replace(/\/{2,}/g, '/').replace(/\/$/, '')
+  return `${base}${clean}/`
+}
+
+/** Absolute URL of the OG/Twitter share image (basePath-safe, prod-absolute). */
+export const ogImageUrl = `${siteConfig.url.replace(/\/$/, '')}/opengraph-image`
 
 export type NavItem = { label: string; href: string }
 
@@ -35,7 +58,8 @@ export const primaryNav: NavItem[] = [
   { label: 'Services', href: '/#services' },
   { label: 'Approach', href: '/#journey' },
   { label: 'Solutions', href: '/#solutions' },
-  { label: 'Work', href: '/#case-studies' },
+  { label: 'Work', href: '/#work' },
+  { label: 'About', href: '/#about' },
   { label: 'FAQ', href: '/#faq' },
 ]
 
@@ -54,9 +78,9 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     title: 'Company',
     links: [
       { label: 'Our Approach', href: '/#journey' },
-      { label: 'Case Studies', href: '/#case-studies' },
+      { label: 'Work', href: '/#work' },
+      { label: 'About', href: '/#about' },
       { label: 'Industries', href: '/#industries' },
-      { label: 'Careers', href: '/careers' },
       { label: 'Contact', href: '/#contact' },
     ],
   },

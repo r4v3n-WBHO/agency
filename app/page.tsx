@@ -1,13 +1,12 @@
 import { Hero } from '@/components/sections/hero'
-import { TrustBar } from '@/components/sections/trust-bar'
 import { Services } from '@/components/sections/services'
 import { WhyChooseUs } from '@/components/sections/why-choose-us'
 import { Journey } from '@/components/sections/journey'
 import { FeaturedSolutions } from '@/components/sections/featured-solutions'
 import { Industries } from '@/components/sections/industries'
 import { TechStack } from '@/components/sections/tech-stack'
-import { CaseStudies } from '@/components/sections/case-studies'
-import { Testimonials } from '@/components/sections/testimonials'
+import { Capability } from '@/components/sections/capability'
+import { Founder } from '@/components/sections/founder'
 import { FAQ } from '@/components/sections/faq'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { Contact } from '@/components/sections/contact'
@@ -42,15 +41,14 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesLd) }} />
 
       <Hero />
-      <TrustBar />
       <Services />
       <WhyChooseUs />
       <Journey />
       <FeaturedSolutions />
       <Industries />
       <TechStack />
-      <CaseStudies />
-      <Testimonials />
+      <Capability />
+      <Founder />
       <FAQ />
       <FinalCTA />
       <Contact />

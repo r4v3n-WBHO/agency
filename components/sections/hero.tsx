@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Play, Star } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { Button } from '@/components/ui/button'
 import { HeroVisual } from './hero-visual'
@@ -33,45 +33,27 @@ export function Hero() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
           <motion.div className="flex flex-col items-start gap-6" {...motionProps}>
-            <motion.div {...childProps}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted">
-                <span className="flex -space-x-1">
-                  {[0, 1, 2].map((i) => (
-                    <Star key={i} className="h-3 w-3 fill-accent text-accent" />
-                  ))}
-                </span>
-                Trusted by ambitious businesses
-              </span>
-            </motion.div>
-
             <motion.h1
               {...childProps}
               className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
             >
-              Transforming businesses through <span className="gradient-text">technology</span>
+              We digitise the work still running on{' '}
+              <span className="gradient-text">paper and spreadsheets</span>
             </motion.h1>
 
             <motion.p
               {...childProps}
               className="max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
             >
-              We design digital experiences, automate operations, build intelligent software, and help
-              businesses grow through practical digital transformation.
+              Custom web and mobile apps, automation and AI — from digital forms and WhatsApp workflows to
+              live dashboards that finally give you a clear view of your business. Built by an engineer who
+              has shipped them at enterprise scale.
             </motion.p>
 
             <motion.div {...childProps} className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button href="/#contact" size="lg" className="hover:translate-y-0 hover:scale-[1.03]">
                 Book a discovery call
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Button>
-              <Button
-                href="/#case-studies"
-                variant="secondary"
-                size="lg"
-                className="hover:translate-y-0 hover:scale-[1.03]"
-              >
-                <Play className="h-4 w-4 fill-current" />
-                View our work
               </Button>
             </motion.div>
 

@@ -41,15 +41,6 @@ export type IconKey =
   | 'hammer'
   | 'trending'
 
-/* ------------------------------------------------------------------ Stats */
-
-export const stats = [
-  { label: 'Projects delivered', value: 100, suffix: '+' },
-  { label: 'Client satisfaction', value: 98, suffix: '%' },
-  { label: 'Workflow actions automated', value: 4, suffix: 'M+' },
-  { label: 'Avg. response uplift', value: 3, suffix: '×' },
-]
-
 /* --------------------------------------------------------------- Services */
 
 export type Service = {
@@ -239,107 +230,56 @@ export const techStack: string[] = [
   'Microsoft 365', 'Google Cloud', 'Power Automate', 'n8n', 'Make', 'Zapier',
 ]
 
-/* -------------------------------------------------------------- Case studies */
+/* ---------------------------------------------------------------- Founder */
 
-export type CaseStudy = {
-  company: string
+export const founder = {
+  name: 'Revan Lombard',
+  title: 'Founder & Lead Engineer',
+  initials: 'RL',
+  // Framed as personal experience and capability — never as a client
+  // engagement of the business. Employer and identifying scale details are
+  // deliberately omitted. See lib/site.ts for the same discipline on NAP.
+  bio: [
+    'I build digital systems for how businesses actually work. Over the past five years — the last three in enterprise construction technology — I have developed platforms that digitise operations on the ground.',
+    'That means replacing paper forms with mobile and WhatsApp workflows, turning scattered spreadsheets into live dashboards, and using AI to surface insight and help teams build and complete forms faster.',
+    'I work hands-on across the full stack every day, with AI-assisted development as part of my toolkit. This is how I bring that same capability to businesses that do not have it in-house.',
+  ],
+  skills: ['JavaScript', 'TypeScript', 'Python', 'C#', 'Vue', 'HTML & CSS', 'AI & Automation'],
+  tools: ['VS Code', 'Cursor', 'Firebase', 'Power BI', 'Claude'],
+  languages: ['English', 'Afrikaans'],
+}
+
+/* ------------------------------------------------------ Proven capability */
+
+// A single, real capability example — anonymised. Attributed to the founder's
+// experience, not presented as a client the business served. Outcomes are
+// stated qualitatively; add measured figures here only once they are confirmed
+// and cleared as non-confidential.
+export const flagship: {
+  eyebrow: string
   sector: string
-  challenge: string
-  solution: string
-  metric: { value: string; label: string }
-  secondary: { value: string; label: string }[]
-  accent: string
+  title: string
+  problem: string
+  build: string
+  outcomes: { icon: IconKey; text: string }[]
+  disclosure: string
+} = {
+  eyebrow: 'Proven capability',
+  sector: 'Construction & field operations',
+  title: 'Replacing paper, spreadsheets and clunky software with one system',
+  problem:
+    'A large construction operation was running critical site processes on paper, disconnected spreadsheets and several third-party platforms — expensive, hard to integrate, and giving leadership little real visibility into the business.',
+  build:
+    'A custom web and mobile platform, with WhatsApp-based form flows, that replaced the paper and consolidated the tools: digital site forms, user and location management, live data visualisation, and AI assistance for building forms and surfacing insight.',
+  outcomes: [
+    { icon: 'workflow', text: 'Paper forms replaced with mobile and WhatsApp workflows' },
+    { icon: 'boxes', text: 'Several costly third-party platforms consolidated into one' },
+    { icon: 'chart', text: 'Live, decision-ready visibility for leadership' },
+    { icon: 'users', text: 'Adopted at enterprise scale by thousands of field users' },
+  ],
+  disclosure:
+    'Built by our founder within an enterprise construction environment, and shared here as a capability example. Client and project details are withheld.',
 }
-
-export const caseStudies: CaseStudy[] = [
-  {
-    company: 'Meridian Group',
-    sector: 'Professional Services',
-    challenge:
-      'A growing firm was drowning in manual admin — client onboarding, document handling and status updates all lived in email and spreadsheets.',
-    solution:
-      'We built a client portal and automated the onboarding workflow end to end, integrating their existing accounting and e-signature tools.',
-    metric: { value: '70%', label: 'less manual administration' },
-    secondary: [
-      { value: '2×', label: 'faster onboarding' },
-      { value: '100%', label: 'audit-ready records' },
-    ],
-    accent: 'from-emerald-500/20 to-teal-500/10',
-  },
-  {
-    company: 'Northwind Retail',
-    sector: 'Retail',
-    challenge:
-      'Online enquiries went unanswered for hours and stock data was unreliable, costing sales during peak periods.',
-    solution:
-      'We deployed an AI assistant for instant enquiry handling and connected it to a live inventory system across all stores.',
-    metric: { value: '3×', label: 'faster enquiry response' },
-    secondary: [
-      { value: '24/7', label: 'coverage' },
-      { value: '+28%', label: 'online conversions' },
-    ],
-    accent: 'from-sky-500/20 to-indigo-500/10',
-  },
-  {
-    company: 'Atlas Logistics',
-    sector: 'Logistics',
-    challenge:
-      'Dispatch relied on phone calls and whiteboards, making it impossible to see live status or plan capacity.',
-    solution:
-      'We built a real-time operations dashboard and automated status notifications for customers and drivers.',
-    metric: { value: '41%', label: 'fewer status calls' },
-    secondary: [
-      { value: 'Live', label: 'fleet visibility' },
-      { value: '−19%', label: 'idle time' },
-    ],
-    accent: 'from-amber-500/20 to-orange-500/10',
-  },
-]
-
-/* --------------------------------------------------------------- Testimonials */
-
-export type Testimonial = {
-  quote: string
-  name: string
-  role: string
-  company: string
-  initials: string
-}
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Honestly, I was sceptical — we'd been burned by an automation project before. But they sat with our team, understood how we actually work, and built around it. It's given us back the best part of a day every week, and people genuinely use it.",
-    name: 'Sarah Delport',
-    role: 'Operations Director',
-    company: 'Meridian Group',
-    initials: 'SD',
-  },
-  {
-    quote:
-      'What stood out was how little jargon there was. Everything was explained in plain terms, they kept us in the loop, and they delivered when they said they would. It just became the way we run the business.',
-    name: 'James Okafor',
-    role: 'Managing Director',
-    company: 'Northwind Retail',
-    initials: 'JO',
-  },
-  {
-    quote:
-      'We came in asking for a new website and left with something far more useful. Enquiries that used to sit for hours now get answered in seconds — and you can see it in the numbers at the end of the month.',
-    name: 'Priya Naidoo',
-    role: 'Head of Growth',
-    company: 'Atlas Logistics',
-    initials: 'PN',
-  },
-  {
-    quote:
-      "Everything just feels considered — it's quick, tidy and easy to use. My team picked it up in a day with no real training, which never happens. I've already recommended them to two other founders.",
-    name: 'Michael Chen',
-    role: 'Founder',
-    company: 'Vantage Studio',
-    initials: 'MC',
-  },
-]
 
 /* ------------------------------------------------------------------------ FAQ */
 

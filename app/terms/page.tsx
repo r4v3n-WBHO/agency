@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { LegalPage } from '@/components/layout/legal'
-import { siteConfig } from '@/lib/site'
+import { siteConfig, canonicalFor } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: `The terms that govern your use of the ${siteConfig.name} website.`,
   robots: { index: false, follow: true },
+  alternates: { canonical: canonicalFor('/terms') },
 }
 
 export default function TermsPage() {
