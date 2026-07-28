@@ -6,8 +6,12 @@ import { ArrowRight, Check, ChevronDown, Loader2, Mail, Phone } from 'lucide-rea
 import { Container } from '@/components/ui/container'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { Reveal } from '@/components/ui/reveal'
+import { BookingCalendar } from './booking-calendar'
 import { siteConfig } from '@/lib/site'
 import { cn } from '@/lib/utils'
+
+// When a Cal.com link is configured, show the scheduler alongside the form.
+const HAS_BOOKING = Boolean(siteConfig.calLink)
 
 const projectTypes = [
   'Digital strategy',
@@ -272,12 +276,22 @@ export function Contact() {
           title="Let's build something that lasts"
           description="Tell us about your business and what you're trying to achieve. We'll reply within one business day."
         />
-        <div className="mx-auto mt-14 max-w-2xl">
+        <div
+          className={cn(
+            'mt-14',
+            HAS_BOOKING ? 'grid gap-6 lg:grid-cols-2 lg:items-stretch' : 'mx-auto max-w-2xl',
+          )}
+        >
           <Reveal>
             <ContactForm />
           </Reveal>
+          {HAS_BOOKING && (
+            <Reveal delay={0.1}>
+              <BookingCalendar />
+            </Reveal>
+          )}
           {HAS_DIRECT_CONTACT && (
-            <Reveal delay={0.15} className="mt-6">
+            <Reveal delay={0.15} className={cn('mt-6', HAS_BOOKING && 'lg:col-span-2')}>
               <ContactBar />
             </Reveal>
           )}
