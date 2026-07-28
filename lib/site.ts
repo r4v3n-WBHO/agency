@@ -26,6 +26,10 @@ export const siteConfig = {
   // section; when blank, no calendar is shown. Real availability only — no
   // hand-drawn placeholder grid.
   calLink: 'revan-lombard-o0ig8u/30min',
+  // WhatsApp number in international format (no +, no spaces) for wa.me links.
+  // NOTE: currently a personal number and PUBLICLY visible/clickable on the
+  // live site — swap for the business line here when ready (single source).
+  whatsapp: '27722375833',
   address: {
     line1: '',
     line2: '',
@@ -56,6 +60,13 @@ export function canonicalFor(path = '/'): string {
 
 /** Absolute URL of the OG/Twitter share image (basePath-safe, prod-absolute). */
 export const ogImageUrl = `${siteConfig.url.replace(/\/$/, '')}/opengraph-image`
+
+/** wa.me click-to-chat link with a friendly prefilled message (empty if unset). */
+export const whatsappHref = siteConfig.whatsapp
+  ? `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+      "Hi Revan, I'd like to chat about digitising my operations.",
+    )}`
+  : ''
 
 export type NavItem = { label: string; href: string }
 
