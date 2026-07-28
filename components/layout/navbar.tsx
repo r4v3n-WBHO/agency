@@ -56,7 +56,7 @@ export function Navbar() {
           >
             <Logo />
 
-            <div className="hidden items-center gap-1 md:flex">
+            <div className="hidden items-center gap-1 lg:flex">
               {primaryNav.map((item) => (
                 <Link
                   key={item.href}
@@ -79,7 +79,7 @@ export function Navbar() {
                 aria-label="Open menu"
                 aria-expanded={open}
                 onClick={() => setOpen(true)}
-                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-fg md:hidden"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-fg lg:hidden"
               >
                 <Menu className="h-5 w-5" strokeWidth={1.7} />
               </button>
