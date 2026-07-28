@@ -1,35 +1,40 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import Cal, { getCalApi } from '@calcom/embed-react'
 import { useTheme } from 'next-themes'
 import { CalendarClock } from 'lucide-react'
 import { siteConfig } from '@/lib/site'
 
 const CAL_LINK = siteConfig.calLink
+// Namespacing binds getCalApi() and <Cal> to the same embed instance, avoiding
+// the "iframe doesn't exist" race when the ui() theming call would otherwise
+// fire against the global (not-yet-created) iframe under React StrictMode.
+const CAL_NS = 'discovery'
 
 /**
  * Inline Cal.com scheduler. Renders a real, availability-aware booking
  * calendar (themed to match the site) only when siteConfig.calLink is set.
  * Replaces the removed hand-drawn placeholder grid, which faked availability.
+ *
+ * The <Cal> element is always mounted in a sized container so it can inject
+ * its iframe; getCalApi is used purely to apply brand theming once ready.
  */
 export function BookingCalendar() {
   const { resolvedTheme } = useTheme()
-  const [ready, setReady] = useState(false)
 
   useEffect(() => {
     if (!CAL_LINK) return
     let cancelled = false
     ;(async () => {
-      const cal = await getCalApi()
+      const cal = await getCalApi({ namespace: CAL_NS })
       if (cancelled) return
       cal('ui', {
-        // Emerald accent to match --accent; Cal handles light/dark internally.
+        // Emerald accent to match --accent.
         styles: { branding: { brandColor: '#10b981' } },
         hideEventTypeDetails: false,
         layout: 'month_view',
       })
-      setReady(true)
     })()
     return () => {
       cancelled = true
@@ -50,16 +55,11 @@ export function BookingCalendar() {
         </div>
       </div>
 
-      {!ready && (
-        <div className="grid flex-1 place-items-center rounded-2xl bg-surface-2 py-16 text-sm text-subtle">
-          Loading calendar…
-        </div>
-      )}
-
-      <div className={ready ? 'min-h-[560px] flex-1 overflow-hidden rounded-2xl' : 'hidden'}>
+      <div className="min-h-[600px] flex-1 overflow-auto rounded-2xl">
         <Cal
+          namespace={CAL_NS}
           calLink={CAL_LINK}
-          style={{ width: '100%', height: '100%', overflow: 'scroll' }}
+          style={{ width: '100%', height: '100%', minHeight: '600px', overflow: 'scroll' }}
           config={{ layout: 'month_view', theme: resolvedTheme === 'dark' ? 'dark' : 'light' }}
         />
       </div>

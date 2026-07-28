@@ -25,7 +25,7 @@ export const siteConfig = {
   // cal.com/). When set, an inline scheduling calendar renders in the contact
   // section; when blank, no calendar is shown. Real availability only — no
   // hand-drawn placeholder grid.
-  calLink: '',
+  calLink: 'revan-lombard-o0ig8u/30min',
   address: {
     line1: '',
     line2: '',
