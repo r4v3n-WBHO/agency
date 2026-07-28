@@ -2,12 +2,12 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, ChevronDown, Loader2, Mail, Phone } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Loader2, Mail, MessageCircle, Phone } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { Reveal } from '@/components/ui/reveal'
 import { BookingCalendar } from './booking-calendar'
-import { siteConfig } from '@/lib/site'
+import { siteConfig, whatsappHref } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 // When a Cal.com link is configured, show the scheduler alongside the form.
@@ -214,8 +214,8 @@ function ContactForm() {
   )
 }
 
-// At least one real, direct channel (email, phone, or a real scheduler).
-const HAS_DIRECT_CONTACT = Boolean(siteConfig.email || siteConfig.phone || BOOKING_URL)
+// At least one real, direct channel (email, phone, WhatsApp, or a scheduler).
+const HAS_DIRECT_CONTACT = Boolean(siteConfig.email || siteConfig.phone || whatsappHref || BOOKING_URL)
 
 /** Direct-contact bar — rendered only when a real channel exists. No fake
  *  calendar widget or fictional address is shown. */
@@ -247,6 +247,19 @@ function ContactBar() {
               <Phone className="h-4 w-4" strokeWidth={1.8} />
             </span>
             {siteConfig.phone}
+          </a>
+        )}
+        {whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 rounded-2xl border border-line bg-surface-2 px-4 py-3 text-sm font-medium transition-colors hover:border-accent/30"
+          >
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#25D366]/10 text-[#25D366]">
+              <MessageCircle className="h-4 w-4" strokeWidth={1.8} />
+            </span>
+            WhatsApp
           </a>
         )}
         {BOOKING_URL && (

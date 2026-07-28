@@ -7,6 +7,7 @@ import { SmoothScroll } from '@/components/providers/smooth-scroll'
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
 import { MobileCTA } from '@/components/layout/mobile-cta'
+import { WhatsAppButton } from '@/components/layout/whatsapp-button'
 import { CookieBanner } from '@/components/layout/cookie-banner'
 
 const inter = Inter({
@@ -116,6 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main id="main">{children}</main>
             <Footer />
             <MobileCTA />
+            <WhatsAppButton />
             <CookieBanner />
           </SmoothScroll>
         </ThemeProvider>
