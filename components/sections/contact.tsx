@@ -8,6 +8,7 @@ import { SectionHeading } from '@/components/ui/section-heading'
 import { Reveal } from '@/components/ui/reveal'
 import { BookingCalendar } from './booking-calendar'
 import { siteConfig, whatsappHref } from '@/lib/site'
+import { checkRateLimit, recordHit } from '@/lib/rate-limit'
 import { cn } from '@/lib/utils'
 
 // When a Cal.com link is configured, show the scheduler alongside the form.
@@ -44,13 +45,30 @@ const CAN_SUBMIT = Boolean(FORM_ENDPOINT || siteConfig.email)
 // a "Book a call" action. No fake calendar is rendered until a real one exists.
 const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL
 
+const RATE_KEY = 'contact-submits'
+
 function ContactForm() {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error' | 'unavailable'>('idle')
+  const [status, setStatus] = useState<
+    'idle' | 'loading' | 'done' | 'error' | 'unavailable' | 'ratelimited'
+  >('idle')
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
+
+    // Honeypot: a hidden field no human fills. If it has a value, silently
+    // treat it as spam — show "success" so bots don't retry, but send nothing.
+    if (String(data.get('_gotcha') ?? '')) {
+      setStatus('done')
+      return
+    }
+
+    // Client-side throttle (deterrent only — real enforcement is server-side).
+    if (!checkRateLimit(RATE_KEY).ok) {
+      setStatus('ratelimited')
+      return
+    }
 
     // No delivery mechanism configured yet — don't pretend the message sent.
     if (!CAN_SUBMIT) {
@@ -58,6 +76,8 @@ function ContactForm() {
       return
     }
 
+    // Count the attempt (not just success) so repeated tries are throttled.
+    recordHit(RATE_KEY)
     setStatus('loading')
 
     try {
@@ -174,6 +194,12 @@ function ContactForm() {
         </div>
       </div>
 
+      {/* Honeypot — hidden from humans; bots that fill it are silently dropped. */}
+      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden" style={{ position: 'absolute' }}>
+        <label htmlFor="_gotcha">Leave this field empty</label>
+        <input id="_gotcha" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <button
         type="submit"
         disabled={status === 'loading'}
@@ -205,6 +231,12 @@ function ContactForm() {
         <p className="mt-3 text-sm text-muted" role="status">
           Thanks for your interest. Online enquiries aren&apos;t live on this preview yet — please check
           back shortly.
+        </p>
+      )}
+      {status === 'ratelimited' && (
+        <p className="mt-3 text-sm text-muted" role="status">
+          You&apos;ve sent a few messages already — please give it a minute before sending another, or reach
+          us on WhatsApp.
         </p>
       )}
       <p className="mt-3 text-xs text-subtle">
