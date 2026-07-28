@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { LegalPage } from '@/components/layout/legal'
-import { siteConfig } from '@/lib/site'
+import { siteConfig, canonicalFor } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: `How ${siteConfig.name} collects, uses and protects your personal information.`,
   robots: { index: false, follow: true },
+  alternates: { canonical: canonicalFor('/privacy') },
 }
 
 export default function PrivacyPage() {

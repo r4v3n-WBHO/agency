@@ -29,6 +29,22 @@ export const siteConfig = {
   },
 } as const
 
+/**
+ * Build a production-absolute, trailing-slashed canonical URL for a route.
+ * Each page must set its own canonical via `alternates` — otherwise every page
+ * inherits the root layout's canonical and Google treats them as duplicates of
+ * the homepage. `siteConfig.url` is always the production origin+basePath, so
+ * these are correct even in local builds (canonicals must be prod-absolute).
+ */
+export function canonicalFor(path = '/'): string {
+  const base = siteConfig.url.replace(/\/$/, '')
+  const clean = `/${path}`.replace(/\/{2,}/g, '/').replace(/\/$/, '')
+  return `${base}${clean}/`
+}
+
+/** Absolute URL of the OG/Twitter share image (basePath-safe, prod-absolute). */
+export const ogImageUrl = `${siteConfig.url.replace(/\/$/, '')}/opengraph-image`
+
 export type NavItem = { label: string; href: string }
 
 export const primaryNav: NavItem[] = [

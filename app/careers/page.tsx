@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
 import { Reveal } from '@/components/ui/reveal'
+import { canonicalFor } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Careers',
   description:
     'Join a team that solves real business problems through technology. Open roles coming soon.',
+  alternates: { canonical: canonicalFor('/careers') },
 }
 
 const roles = [

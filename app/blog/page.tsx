@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
 import { Reveal } from '@/components/ui/reveal'
+import { canonicalFor } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Insights',
   description:
     'Practical thinking on digital transformation, automation and building software that lasts. Coming soon.',
+  alternates: { canonical: canonicalFor('/blog') },
 }
 
 // Placeholder posts — a headless CMS will populate this list later.

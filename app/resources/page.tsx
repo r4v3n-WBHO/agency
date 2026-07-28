@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import { Download, FileText, BookOpen, Wrench } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
 import { Reveal } from '@/components/ui/reveal'
+import { canonicalFor } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Resources',
   description:
     'Guides, tools and our company profile — practical resources for your digital transformation.',
+  alternates: { canonical: canonicalFor('/resources') },
 }
 
 const resources = [

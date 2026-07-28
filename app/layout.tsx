@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import { siteConfig } from '@/lib/site'
+import { siteConfig, canonicalFor, ogImageUrl } from '@/lib/site'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { SmoothScroll } from '@/components/providers/smooth-scroll'
 import { Navbar } from '@/components/layout/navbar'
@@ -45,20 +45,20 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — Digital Transformation Consultancy`,
     description: siteConfig.description,
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: siteConfig.name }],
+    images: [{ url: ogImageUrl, width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} — Digital Transformation Consultancy`,
     description: siteConfig.description,
-    images: ['/opengraph-image'],
+    images: [ogImageUrl],
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
-  alternates: { canonical: siteConfig.url },
+  alternates: { canonical: canonicalFor('/') },
 }
 
 export const viewport: Viewport = {
