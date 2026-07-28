@@ -41,6 +41,16 @@ export type IconKey =
   | 'hammer'
   | 'trending'
 
+/* ------------------------------------------------------------- Hero stats */
+
+// Real, founder-derived proof surfaced just under the hero (mirrors the
+// capability section). Kept honest and vague on employer specifics.
+export const heroStats: { value: string; label: string }[] = [
+  { value: '5 yrs', label: 'building software & automation' },
+  { value: '3,000+', label: 'hours of manual work saved' },
+  { value: 'R500k+', label: 'in staff time saved (est.)' },
+]
+
 /* --------------------------------------------------------------- Services */
 
 export type Service = {

@@ -11,6 +11,7 @@ import { Logo } from '@/components/ui/logo'
 import { Button } from '@/components/ui/button'
 import { scrollToHash } from '@/components/providers/smooth-scroll'
 import { ThemeToggle } from './theme-toggle'
+import { AnnouncementBar } from './announcement-bar'
 
 /** Close the drawer, then smooth-scroll to the target once scroll is unlocked. */
 function hashOf(href: string) {
@@ -39,6 +40,7 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      <AnnouncementBar />
       <div
         className={cn(
           'transition-all duration-500 ease-out-expo',

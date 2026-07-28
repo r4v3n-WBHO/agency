@@ -10,7 +10,8 @@
   --surface-2: #f4f5f4;
   --fg: 17 17 17;
   --muted: #545b58;
-  --subtle: #8a908d;
+  /* Darkened for WCAG AA: previous #8a908d was ~3.2:1 on --bg (fails). */
+  --subtle: #66706b;
   --line: rgba(17, 17, 17, 0.08);
 
   --accent: 5 150 105;
@@ -28,7 +29,8 @@
   --surface-2: #181b19;
   --fg: 244 247 245;
   --muted: #a2aaa5;
-  --subtle: #717a75;
+  /* Lightened for WCAG AA: previous #717a75 was ~4.2:1 on --bg (borderline). */
+  --subtle: #8b948e;
   --line: rgba(255, 255, 255, 0.09);
 
   --accent: 16 185 129;
