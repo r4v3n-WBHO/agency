@@ -26,10 +26,10 @@ export function FeaturedSolutions() {
 
         <div className="mt-14 grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
           {/* Selector list */}
-          <Reveal>
+          <Reveal className="min-w-0">
             <div
               data-lenis-prevent
-              className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+              className="flex min-w-0 max-w-full gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
             >
               {solutions.map((s, i) => {
                 const isActive = i === active
@@ -69,7 +69,7 @@ export function FeaturedSolutions() {
           </Reveal>
 
           {/* Detail panel */}
-          <Reveal delay={0.08} className="h-full">
+          <Reveal delay={0.08} className="h-full min-w-0">
             <div className="relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-4xl border border-line bg-surface p-8 shadow-soft sm:p-10">
               <div className="accent-glow absolute -right-16 -top-16 h-64 w-64 blur-2xl" />
               <AnimatePresence mode="wait">
