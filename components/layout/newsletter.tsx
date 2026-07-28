@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ArrowRight, Check, Loader2 } from 'lucide-react'
+import { checkRateLimit, recordHit } from '@/lib/rate-limit'
 
 // Set NEXT_PUBLIC_NEWSLETTER_ENDPOINT to a real subscribe URL
 // (Formspree/Buttondown/Mailchimp proxy). Without it, the form tells the
@@ -16,11 +17,22 @@ export function Newsletter() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!email) return
+    // Honeypot — silently drop bots that fill the hidden field.
+    if (String(new FormData(e.currentTarget).get('_gotcha') ?? '')) {
+      setStatus('done')
+      return
+    }
+    // Client-side throttle (deterrent only).
+    if (!checkRateLimit('newsletter-submits').ok) {
+      setStatus('unavailable')
+      return
+    }
     if (!ENDPOINT) {
       // No delivery mechanism — don't pretend the address was captured.
       setStatus('unavailable')
       return
     }
+    recordHit('newsletter-submits')
     setStatus('loading')
     try {
       await fetch(ENDPOINT, {
@@ -36,6 +48,15 @@ export function Newsletter() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-2">
+      {/* Honeypot — hidden from humans; filled only by bots. */}
+      <input
+        type="text"
+        name="_gotcha"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
+      />
       <label htmlFor="newsletter-email" className="text-sm font-medium">
         Occasional insights, no noise
       </label>
