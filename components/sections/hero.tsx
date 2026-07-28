@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { Button } from '@/components/ui/button'
+import { heroStats } from '@/lib/content'
 import { HeroVisual } from './hero-visual'
 
 const container = {
@@ -23,7 +24,7 @@ export function Hero() {
   const childProps = reduce ? {} : { variants: item }
 
   return (
-    <section className="relative overflow-hidden pt-32 sm:pt-36 lg:pt-40">
+    <section className="relative overflow-hidden pt-40 sm:pt-44 lg:pt-48">
       {/* Backdrop */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-line-grid opacity-[0.5] mask-fade-b" />
@@ -60,6 +61,21 @@ export function Hero() {
             <motion.p {...childProps} className="text-sm text-subtle">
               No obligation. A 30-minute call to explore where technology can help.
             </motion.p>
+
+            <motion.dl
+              {...childProps}
+              className="mt-2 grid w-full max-w-lg grid-cols-3 gap-4 border-t border-line pt-6"
+            >
+              {heroStats.map((s) => (
+                <div key={s.label} className="flex flex-col gap-1">
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                    {s.value}
+                  </dd>
+                  <p className="text-xs leading-snug text-muted">{s.label}</p>
+                </div>
+              ))}
+            </motion.dl>
           </motion.div>
 
           <motion.div

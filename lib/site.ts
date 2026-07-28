@@ -30,6 +30,8 @@ export const siteConfig = {
   // NOTE: currently a personal number and PUBLICLY visible/clickable on the
   // live site — swap for the business line here when ready (single source).
   whatsapp: '27722375833',
+  // Thin dismissible bar above the nav. Set to '' to hide it entirely.
+  announcement: 'Currently booking new projects — limited availability.',
   address: {
     line1: '',
     line2: '',
