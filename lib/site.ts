@@ -21,6 +21,11 @@ export const siteConfig = {
   email: '',
   phone: '',
   phoneHref: '',
+  // Cal.com public booking link, e.g. 'revan/discovery' (the part after
+  // cal.com/). When set, an inline scheduling calendar renders in the contact
+  // section; when blank, no calendar is shown. Real availability only — no
+  // hand-drawn placeholder grid.
+  calLink: '',
   address: {
     line1: '',
     line2: '',
