@@ -13,19 +13,26 @@ export const siteConfig = {
   // a custom domain is connected — canonical, sitemap and JSON-LD use this.
   url: 'https://r4v3n-wbho.github.io/agency',
   locale: 'en_ZA',
-  email: 'hello@helix.example.com',
-  phone: '+27 21 000 0000',
-  phoneHref: 'tel:+27210000000',
+  // Contact details are intentionally blank until real, deliverable ones exist.
+  // The previous template values (a .example.com email that cannot receive
+  // mail, a 000-0000 phone and a fictional address) have been removed. Every
+  // UI/JSON-LD usage guards on these being truthy, so blanks render nothing
+  // rather than fake details. Fill these in when the real ones are ready.
+  email: '',
+  phone: '',
+  phoneHref: '',
   address: {
-    line1: 'The Foundry, 1 Harbour Road',
-    line2: 'Cape Town, 8001',
+    line1: '',
+    line2: '',
     country: 'South Africa',
   },
+  // Real profiles only — template placeholders (bare linkedin.com etc.) removed.
+  // Add each URL when the account exists; the footer hides empty ones.
   socials: {
-    linkedin: 'https://www.linkedin.com/',
-    x: 'https://x.com/',
-    github: 'https://github.com/',
-    instagram: 'https://www.instagram.com/',
+    linkedin: '',
+    x: '',
+    github: '',
+    instagram: '',
   },
 } as const
 
@@ -51,7 +58,6 @@ export const primaryNav: NavItem[] = [
   { label: 'Services', href: '/#services' },
   { label: 'Approach', href: '/#journey' },
   { label: 'Solutions', href: '/#solutions' },
-  { label: 'Work', href: '/#case-studies' },
   { label: 'FAQ', href: '/#faq' },
 ]
 
@@ -70,9 +76,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     title: 'Company',
     links: [
       { label: 'Our Approach', href: '/#journey' },
-      { label: 'Case Studies', href: '/#case-studies' },
       { label: 'Industries', href: '/#industries' },
-      { label: 'Careers', href: '/careers' },
       { label: 'Contact', href: '/#contact' },
     ],
   },

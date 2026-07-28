@@ -70,6 +70,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
+// Only emit contact fields we can actually stand behind — blank template
+// values must not appear in structured data.
+const sameAs = Object.values(siteConfig.socials).filter(Boolean)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -77,15 +80,8 @@ const jsonLd = {
   alternateName: siteConfig.name,
   description: siteConfig.description,
   url: siteConfig.url,
-  email: siteConfig.email,
-  telephone: siteConfig.phone,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: siteConfig.address.line1,
-    addressLocality: 'Cape Town',
-    postalCode: '8001',
-    addressCountry: 'ZA',
-  },
+  ...(siteConfig.email ? { email: siteConfig.email } : {}),
+  ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
   areaServed: 'Worldwide',
   knowsAbout: [
     'Digital Transformation',
@@ -95,7 +91,7 @@ const jsonLd = {
     'Workflow Automation',
     'System Integrations',
   ],
-  sameAs: Object.values(siteConfig.socials),
+  ...(sameAs.length ? { sameAs } : {}),
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

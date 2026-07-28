@@ -34,13 +34,15 @@ export function FinalCTA() {
                 <CalendarClock className="h-4 w-4" />
                 Book a discovery call
               </Button>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-bg/80 transition-colors hover:text-bg"
-              >
-                or email {siteConfig.email}
-                <ArrowRight className="h-4 w-4" />
-              </a>
+              {siteConfig.email && (
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-bg/80 transition-colors hover:text-bg"
+                >
+                  or email {siteConfig.email}
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              )}
             </div>
           </div>
         </Reveal>

@@ -3,32 +3,35 @@
 import { useState } from 'react'
 import { ArrowRight, Check, Loader2 } from 'lucide-react'
 
-// Optional: set NEXT_PUBLIC_NEWSLETTER_ENDPOINT to a real subscribe URL
-// (Formspree/Buttondown/Mailchimp proxy). Without it, the UI confirms
-// optimistically so the component is safe to ship on a static host.
+// Set NEXT_PUBLIC_NEWSLETTER_ENDPOINT to a real subscribe URL
+// (Formspree/Buttondown/Mailchimp proxy). Without it, the form tells the
+// visitor sign-ups aren't live yet rather than faking a subscription.
 const ENDPOINT = process.env.NEXT_PUBLIC_NEWSLETTER_ENDPOINT
 
 /** Newsletter capture. */
 export function Newsletter() {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'done'>('idle')
+  const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'unavailable'>('idle')
   const [email, setEmail] = useState('')
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!email) return
+    if (!ENDPOINT) {
+      // No delivery mechanism — don't pretend the address was captured.
+      setStatus('unavailable')
+      return
+    }
     setStatus('loading')
     try {
-      if (ENDPOINT) {
-        await fetch(ENDPOINT, {
-          method: 'POST',
-          body: JSON.stringify({ email }),
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        })
-      }
+      await fetch(ENDPOINT, {
+        method: 'POST',
+        body: JSON.stringify({ email }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      })
+      setStatus('done')
     } catch {
-      /* ignore — still confirm to the user */
+      setStatus('unavailable')
     }
-    setStatus('done')
   }
 
   return (
@@ -62,6 +65,9 @@ export function Newsletter() {
         </button>
       </div>
       {status === 'done' && <p className="text-xs text-accent">Thanks — you&apos;re on the list.</p>}
+      {status === 'unavailable' && (
+        <p className="text-xs text-subtle">Sign-ups aren&apos;t live just yet — please check back soon.</p>
+      )}
     </form>
   )
 }
