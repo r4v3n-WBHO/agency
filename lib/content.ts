@@ -272,6 +272,8 @@ export const flagship: {
   build:
     'A custom web and mobile platform, with WhatsApp-based form flows, that replaced the paper and consolidated the tools: digital site forms, user and location management, live data visualisation, and AI assistance for building forms and surfacing insight.',
   outcomes: [
+    { icon: 'gauge', text: 'Over 3,000 hours of manual work eliminated' },
+    { icon: 'trending', text: 'An estimated R500,000+ in staff time saved over two years' },
     { icon: 'workflow', text: 'Paper forms replaced with mobile and WhatsApp workflows' },
     { icon: 'boxes', text: 'Several costly third-party platforms consolidated into one' },
     { icon: 'chart', text: 'Live, decision-ready visibility for leadership' },
